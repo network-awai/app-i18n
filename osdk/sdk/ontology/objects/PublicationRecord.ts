@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WasmTranslationArtifact } from './WasmTranslationArtifact.js';
+import type { KotodamaManifest } from './KotodamaManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,27 @@ import type {
 export namespace PublicationRecord {
   export type PropertyKeys =
     | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRollbackEligible'
+    | 'isRolledBack'
+    | 'manifestId'
+    | 'ontologyVerificationState'
+    | 'provenanceChain'
+    | 'publicationDigest'
     | 'publicationId'
-    | 'publicationStatus'
+    | 'publicationVersion'
     | 'publishedAt'
-    | 'reviewerCount'
+    | 'repositoryAnchorId'
+    | 'rolledBackAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly wasmArtifact: $SingleLinkAccessor<WasmTranslationArtifact>;
+    readonly governedPublications: $SingleLinkAccessor<KotodamaManifest>;
+    readonly publicationRecords: $SingleLinkAccessor<WasmTranslationArtifact>;
   }
 
   export interface Props {
@@ -41,6 +49,12 @@ export namespace PublicationRecord {
      *   display name: 'ArtifactId'
      */
     readonly artifactId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +82,33 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsRollbackEligible'
+     *   display name: 'IsRolledBack'
      */
-    readonly isRollbackEligible: $PropType['boolean'] | undefined;
+    readonly isRolledBack: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ManifestId'
+     */
+    readonly manifestId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvenanceChain'
+     */
+    readonly provenanceChain: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDigest'
+     */
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +118,9 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationStatus'
+     *   display name: 'PublicationVersion'
      */
-    readonly publicationStatus: $PropType['string'] | undefined;
+    readonly publicationVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +130,15 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RolledBackAt'
+     */
+    readonly rolledBackAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +181,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     strictProps: PublicationRecord.StrictProps;
     requiredProps: 'publicationId';
     apiName: 'PublicationRecord';
-    description: 'A record tracking the publication lifecycle of a WASM translation artifact.';
+    description: 'Records the publication lifecycle of a WASM translation artifact including provenance and rollback state.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +190,14 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      wasmArtifact: $ObjectMetadata.Link<WasmTranslationArtifact, false>;
+      governedPublications: $ObjectMetadata.Link<KotodamaManifest, false>;
+      publicationRecords: $ObjectMetadata.Link<WasmTranslationArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'publicationId';
@@ -164,6 +209,12 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
        *   display name: 'ArtifactId'
        */
       artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +242,33 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRollbackEligible'
+       *   display name: 'IsRolledBack'
        */
-      isRollbackEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRolledBack: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ManifestId'
+       */
+      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvenanceChain'
+       */
+      provenanceChain: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDigest'
+       */
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +278,9 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationStatus'
+       *   display name: 'PublicationVersion'
        */
-      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +290,15 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RolledBackAt'
+       */
+      rolledBackAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

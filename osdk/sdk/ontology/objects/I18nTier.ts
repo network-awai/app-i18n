@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LanguageRegistry } from './LanguageRegistry.js';
 import type { WasmTranslationArtifact } from './WasmTranslationArtifact.js';
+import type { LanguageRegistry } from './LanguageRegistry.js';
 import type { TranslationTestSuite } from './TranslationTestSuite.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +21,36 @@ import type {
 
 export namespace I18nTier {
   export type PropertyKeys =
-    | 'coverageLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'promotedAt'
+    | 'repositoryAnchorId'
+    | 'suiteId'
     | 'tierId'
     | 'tierName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly languageRegistries: LanguageRegistry.ObjectSet;
-    readonly testSuites: TranslationTestSuite.ObjectSet;
-    readonly wasmArtifacts: WasmTranslationArtifact.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly testSuites: $SingleLinkAccessor<TranslationTestSuite>;
+    readonly tierBinding: LanguageRegistry.ObjectSet;
+    readonly tierDefinition: WasmTranslationArtifact.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +84,27 @@ export namespace I18nTier {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PromotedAt'
+     */
+    readonly promotedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteId'
+     */
+    readonly suiteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +159,8 @@ export interface I18nTier extends $ObjectTypeDefinition {
     strictProps: I18nTier.StrictProps;
     requiredProps: 'tierId';
     apiName: 'I18nTier';
-    description: 'A tier definition within the AIUEOS i18n system that governs language support levels and translation coverage.';
-    displayName: 'Internationalization Tier';
+    description: 'Represents a single AIUEOS i18n tier definition with admission state, validation digest, and execution mode governance.';
+    displayName: 'I18n Tier';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,15 +168,17 @@ export interface I18nTier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      languageRegistries: $ObjectMetadata.Link<LanguageRegistry, true>;
-      testSuites: $ObjectMetadata.Link<TranslationTestSuite, true>;
-      wasmArtifacts: $ObjectMetadata.Link<WasmTranslationArtifact, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      testSuites: $ObjectMetadata.Link<TranslationTestSuite, false>;
+      tierBinding: $ObjectMetadata.Link<LanguageRegistry, true>;
+      tierDefinition: $ObjectMetadata.Link<WasmTranslationArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'tierId';
@@ -160,9 +187,9 @@ export interface I18nTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +223,27 @@ export interface I18nTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PromotedAt'
+       */
+      promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteId'
+       */
+      suiteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

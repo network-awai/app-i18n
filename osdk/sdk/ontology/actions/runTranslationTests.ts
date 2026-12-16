@@ -17,6 +17,12 @@ export namespace runTranslationTests {
       nullable: true;
       type: 'boolean';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,35 @@ export namespace runTranslationTests {
       nullable: false;
       type: 'string';
     };
-    lastRunTimestamp: {
-      displayName: 'LastRunTimestamp';
+    lastRunAt: {
+      displayName: 'LastRunAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    passRate: {
+      displayName: 'PassRate';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runnerType: {
+      displayName: 'RunnerType';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     suiteId: {
       displayName: 'SuiteId';
@@ -65,12 +95,6 @@ export namespace runTranslationTests {
       nullable: false;
       type: 'integer';
     };
-    tierId: {
-      displayName: 'TierId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -86,10 +110,12 @@ export namespace runTranslationTests {
   };
 
   /**
-   * Triggers execution of the end-to-end translation parity test suite for a given tier.
+   * Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.
    */
   export interface Params {
     readonly allPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +125,21 @@ export namespace runTranslationTests {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly passRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runnerType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly suiteId: ActionParam.PrimitiveType<'string'>;
 
     readonly suiteName: ActionParam.PrimitiveType<'string'>;
 
     readonly testCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly tierId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace runTranslationTests {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers execution of the end-to-end translation parity test suite for a given tier.
+     * Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runTranslationTests.Params,
@@ -132,29 +164,33 @@ export namespace runTranslationTests {
 }
 
 /**
- * Triggers execution of the end-to-end translation parity test suite for a given tier.
+ * Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [allPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastRunTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} passRate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runnerType]
  * @param {ActionParam.PrimitiveType<"string">} suiteId
  * @param {ActionParam.PrimitiveType<"string">} suiteName
  * @param {ActionParam.PrimitiveType<"integer">} testCount
- * @param {ActionParam.PrimitiveType<"string">} [tierId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runTranslationTests extends ActionDefinition<runTranslationTests.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runTranslationTests';
-    description: 'Triggers execution of the end-to-end translation parity test suite for a given tier.';
+    description: 'Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.';
     displayName: 'Run Translation Tests';
     modifiedEntities: {
       TranslationTestSuite: {

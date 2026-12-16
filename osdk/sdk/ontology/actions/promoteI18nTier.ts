@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteI18nTier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageLevel: {
-      displayName: 'CoverageLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,11 +47,29 @@ export namespace promoteI18nTier {
       nullable: false;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    promotedAt: {
+      displayName: 'PromotedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    suiteId: {
+      displayName: 'SuiteId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     tierId: {
       displayName: 'TierId';
@@ -80,10 +98,10 @@ export namespace promoteI18nTier {
   };
 
   /**
-   * Promotes an i18n tier to active status, enabling it for language resolution in the application.
+   * Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.
    */
   export interface Params {
-    readonly coverageLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,7 +113,13 @@ export namespace promoteI18nTier {
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly promotedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly suiteId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tierId: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace promoteI18nTier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promotes an i18n tier to active status, enabling it for language resolution in the application.
+     * Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteI18nTier.Params,
@@ -124,19 +148,22 @@ export namespace promoteI18nTier {
 }
 
 /**
- * Promotes an i18n tier to active status, enabling it for language resolution in the application.
+ * Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} coverageLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} promotedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [suiteId]
  * @param {ActionParam.PrimitiveType<"string">} tierId
  * @param {ActionParam.PrimitiveType<"string">} tierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -145,7 +172,7 @@ export namespace promoteI18nTier {
 export interface promoteI18nTier extends ActionDefinition<promoteI18nTier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteI18nTier';
-    description: 'Promotes an i18n tier to active status, enabling it for language resolution in the application.';
+    description: 'Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.';
     displayName: 'Promote I18n Tier';
     modifiedEntities: {
       I18nTier: {

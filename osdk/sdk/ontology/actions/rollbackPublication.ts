@@ -17,6 +17,12 @@ export namespace rollbackPublication {
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,35 @@ export namespace rollbackPublication {
       nullable: false;
       type: 'string';
     };
-    isRollbackEligible: {
-      displayName: 'IsRollbackEligible';
+    isRolledBack: {
+      displayName: 'IsRolledBack';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    manifestId: {
+      displayName: 'ManifestId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceChain: {
+      displayName: 'ProvenanceChain';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationDigest: {
+      displayName: 'PublicationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     publicationId: {
       displayName: 'PublicationId';
@@ -53,11 +83,11 @@ export namespace rollbackPublication {
       nullable: false;
       type: 'string';
     };
-    publicationStatus: {
-      displayName: 'PublicationStatus';
+    publicationVersion: {
+      displayName: 'PublicationVersion';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
     publishedAt: {
       displayName: 'PublishedAt';
@@ -65,11 +95,17 @@ export namespace rollbackPublication {
       nullable: false;
       type: 'timestamp';
     };
-    reviewerCount: {
-      displayName: 'ReviewerCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rolledBackAt: {
+      displayName: 'RolledBackAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +122,12 @@ export namespace rollbackPublication {
   };
 
   /**
-   * Initiates a rollback of a previously published WASM artifact to a prior version.
+   * Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.
    */
   export interface Params {
     readonly artifactId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +137,25 @@ export namespace rollbackPublication {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRollbackEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRolledBack?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly manifestId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provenanceChain?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly publicationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationStatus: ActionParam.PrimitiveType<'string'>;
+    readonly publicationVersion?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly reviewerCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rolledBackAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +165,7 @@ export namespace rollbackPublication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a rollback of a previously published WASM artifact to a prior version.
+     * Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rollbackPublication.Params,
@@ -132,29 +180,35 @@ export namespace rollbackPublication {
 }
 
 /**
- * Initiates a rollback of a previously published WASM artifact to a prior version.
+ * Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [artifactId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRollbackEligible]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRolledBack]
+ * @param {ActionParam.PrimitiveType<"string">} [manifestId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [provenanceChain]
+ * @param {ActionParam.PrimitiveType<"string">} publicationDigest
  * @param {ActionParam.PrimitiveType<"string">} publicationId
- * @param {ActionParam.PrimitiveType<"string">} publicationStatus
+ * @param {ActionParam.PrimitiveType<"integer">} [publicationVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"integer">} reviewerCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} rolledBackAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rollbackPublication extends ActionDefinition<rollbackPublication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rollbackPublication';
-    description: 'Initiates a rollback of a previously published WASM artifact to a prior version.';
+    description: 'Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.';
     displayName: 'Rollback Publication';
     modifiedEntities: {
       PublicationRecord: {
