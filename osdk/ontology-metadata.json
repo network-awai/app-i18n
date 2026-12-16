@@ -2,7 +2,7 @@
   "actionTypes": {
     "promote-i18n-tier": {
       "apiName": "promote-i18n-tier",
-      "description": "Promotes an i18n tier to active status, enabling it for language resolution in the application.",
+      "description": "Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.",
       "displayName": "Promote I18n Tier",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "coverageLevel": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CoverageLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,12 +109,39 @@
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "promotedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "PromotedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "suiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuiteId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "publish-wasm-artifact": {
       "apiName": "publish-wasm-artifact",
-      "description": "Marks a compiled WASM translation artifact as published and triggers downstream distribution.",
+      "description": "Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.",
       "displayName": "Publish WASM Artifact",
       "operations": [
         {
@@ -187,12 +214,39 @@
           "required": true,
           "typeClasses": []
         },
-        "buildTimestamp": {
+        "artifactSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ArtifactSizeBytes",
+          "required": false,
+          "typeClasses": []
+        },
+        "buildStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BuildStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compiledAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "BuildTimestamp",
+          "displayName": "CompiledAt",
           "required": true,
           "typeClasses": []
         },
@@ -282,16 +336,34 @@
           },
           "description": "",
           "displayName": "IsPublished",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "provenanceHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceHash",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceDigest",
+          "required": true,
           "typeClasses": []
         },
         "tierId": {
@@ -327,7 +399,7 @@
     },
     "rollback-publication": {
       "apiName": "rollback-publication",
-      "description": "Initiates a rollback of a previously published WASM artifact to a prior version.",
+      "description": "Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.",
       "displayName": "Rollback Publication",
       "operations": [
         {
@@ -342,6 +414,15 @@
           },
           "description": "",
           "displayName": "ArtifactId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -425,13 +506,49 @@
             }
           }
         },
-        "isRollbackEligible": {
+        "isRolledBack": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRollbackEligible",
+          "displayName": "IsRolledBack",
           "required": false,
+          "typeClasses": []
+        },
+        "manifestId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provenanceChain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceChain",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationDigest",
+          "required": true,
           "typeClasses": []
         },
         "publicationId": {
@@ -443,13 +560,13 @@
           "required": true,
           "typeClasses": []
         },
-        "publicationStatus": {
+        "publicationVersion": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "PublicationStatus",
-          "required": true,
+          "displayName": "PublicationVersion",
+          "required": false,
           "typeClasses": []
         },
         "publishedAt": {
@@ -461,12 +578,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewerCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerCount",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rolledBackAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RolledBackAt",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +620,7 @@
     },
     "run-translation-tests": {
       "apiName": "run-translation-tests",
-      "description": "Triggers execution of the end-to-end translation parity test suite for a given tier.",
+      "description": "Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.",
       "displayName": "Run Translation Tests",
       "operations": [
         {
@@ -509,6 +635,15 @@
           },
           "description": "",
           "displayName": "AllPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -592,13 +727,49 @@
             }
           }
         },
-        "lastRunTimestamp": {
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRunTimestamp",
+          "displayName": "LastRunAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PassRate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runnerType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunnerType",
+          "required": false,
           "typeClasses": []
         },
         "suiteId": {
@@ -628,15 +799,6 @@
           "required": true,
           "typeClasses": []
         },
-        "tierId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TierId",
-          "required": false,
-          "typeClasses": []
-        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -661,7 +823,7 @@
     },
     "verify-language-registry": {
       "apiName": "verify-language-registry",
-      "description": "Flags a language registry entry as human-verified after manual review of translations.",
+      "description": "Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.",
       "displayName": "Verify Language Registry",
       "operations": [
         {
@@ -670,6 +832,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,6 +957,24 @@
           "required": true,
           "typeClasses": []
         },
+        "lastVerifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastVerifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registryId": {
           "dataType": {
             "type": "string"
@@ -786,6 +984,24 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tierBinding": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TierBinding",
+          "required": false,
+          "typeClasses": []
+        },
         "tierId": {
           "dataType": {
             "type": "string"
@@ -793,15 +1009,6 @@
           "description": "",
           "displayName": "TierId",
           "required": false,
-          "typeClasses": []
-        },
-        "translationCoverage": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TranslationCoverage",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -829,117 +1036,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-i18n under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "I18nTier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,27 +1147,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "languageRegistries",
+          "apiName": "tierDefinition",
           "cardinality": "MANY",
-          "displayName": "languageRegistries",
-          "linkTypeRid": "ri.I18nTier.tier-has-language-registry.LanguageRegistry",
-          "objectTypeApiName": "LanguageRegistry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "wasmArtifacts",
-          "cardinality": "MANY",
-          "displayName": "wasmArtifacts",
-          "linkTypeRid": "ri.I18nTier.tier-has-wasm-artifact.WasmTranslationArtifact",
+          "displayName": "tierDefinition",
+          "linkTypeRid": "ri.I18nTier.tier-has-artifact.WasmTranslationArtifact",
           "objectTypeApiName": "WasmTranslationArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "testSuites",
+          "apiName": "tierBinding",
           "cardinality": "MANY",
+          "displayName": "tierBinding",
+          "linkTypeRid": "ri.I18nTier.tier-binds-language.LanguageRegistry",
+          "objectTypeApiName": "LanguageRegistry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "testSuites",
+          "cardinality": "ONE",
           "displayName": "testSuites",
-          "linkTypeRid": "ri.I18nTier.tier-has-test-suite.TranslationTestSuite",
+          "foreignKeyPropertyApiName": "suiteId",
+          "linkTypeRid": "ri.TranslationTestSuite.suite-tests-tier.I18nTier",
           "objectTypeApiName": "TranslationTestSuite",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.i18n-tier-wasm-translation-to-repository-anchor.I18nTier",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.i18n-tier-wasm-translation-to-canonical-parent.I18nTier",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -976,8 +1194,8 @@
         "aliases": [],
         "apiName": "I18nTier",
         "datasources": [],
-        "description": "A tier definition within the AIUEOS i18n system that governs language support levels and translation coverage.",
-        "displayName": "Internationalization Tier",
+        "description": "Represents a single AIUEOS i18n tier definition with admission state, validation digest, and execution mode governance.",
+        "displayName": "I18n Tier",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -986,12 +1204,12 @@
         "pluralDisplayName": "",
         "primaryKey": "tierId",
         "properties": {
-          "coverageLevel": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CoverageLevel",
-            "rid": "ri.I18nTier.coverageLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.I18nTier.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1058,12 +1276,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.I18nTier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "promotedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.I18nTier.lastUpdated",
+            "displayName": "PromotedAt",
+            "rid": "ri.I18nTier.promotedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.I18nTier.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuiteId",
+            "rid": "ri.I18nTier.suiteId",
             "status": {
               "type": "active"
             },
@@ -1128,7 +1382,7 @@
     "KotodamaManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1137,12 +1391,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "wasmArtifact",
-          "cardinality": "ONE",
-          "displayName": "wasmArtifact",
-          "foreignKeyPropertyApiName": "artifactId",
-          "linkTypeRid": "ri.WasmTranslationArtifact.wasm-artifact-has-manifest.KotodamaManifest",
-          "objectTypeApiName": "WasmTranslationArtifact",
+          "apiName": "governingManifest",
+          "cardinality": "MANY",
+          "displayName": "governingManifest",
+          "linkTypeRid": "ri.KotodamaManifest.manifest-governs-publication.PublicationRecord",
+          "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1150,7 +1403,7 @@
         "aliases": [],
         "apiName": "KotodamaManifest",
         "datasources": [],
-        "description": "A JSON-LD manifest describing the Kotoba S-form ontology bindings for a translation module.",
+        "description": "Kotoba S-form manifest governing the semantic contract and invariants for i18n artifact publication.",
         "displayName": "Kotodama Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1160,24 +1413,12 @@
         "pluralDisplayName": "",
         "primaryKey": "manifestId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.KotodamaManifest.artifactId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "conceptCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ConceptCount",
-            "rid": "ri.KotodamaManifest.conceptCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotodamaManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1220,6 +1461,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "governanceLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceLevel",
+            "rid": "ri.KotodamaManifest.governanceLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1244,6 +1497,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "manifestDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestDigest",
+            "rid": "ri.KotodamaManifest.manifestDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "manifestId": {
             "dataType": {
               "type": "string"
@@ -1256,12 +1521,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestPath",
-            "rid": "ri.KotodamaManifest.manifestPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotodamaManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotodamaManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1314,7 +1591,7 @@
     "LanguageRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1323,11 +1600,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "tier",
+          "apiName": "boundLanguages",
           "cardinality": "ONE",
-          "displayName": "tier",
+          "displayName": "boundLanguages",
           "foreignKeyPropertyApiName": "tierId",
-          "linkTypeRid": "ri.I18nTier.tier-has-language-registry.LanguageRegistry",
+          "linkTypeRid": "ri.I18nTier.tier-binds-language.LanguageRegistry",
           "objectTypeApiName": "I18nTier",
           "status": "ACTIVE"
         }
@@ -1336,7 +1613,7 @@
         "aliases": [],
         "apiName": "LanguageRegistry",
         "datasources": [],
-        "description": "A registry entry mapping supported languages to their tier assignments and translation status.",
+        "description": "Tracks registered languages and their translation coverage status within the i18n system.",
         "displayName": "Language Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1346,6 +1623,30 @@
         "pluralDisplayName": "",
         "primaryKey": "registryId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LanguageRegistry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.LanguageRegistry.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1430,6 +1731,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastVerifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.LanguageRegistry.lastVerifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LanguageRegistry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registryId": {
             "dataType": {
               "type": "string"
@@ -1442,24 +1767,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tierId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TierId",
-            "rid": "ri.LanguageRegistry.tierId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LanguageRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "translationCoverage": {
+          "tierBinding": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TranslationCoverage",
-            "rid": "ri.LanguageRegistry.translationCoverage",
+            "displayName": "TierBinding",
+            "rid": "ri.LanguageRegistry.tierBinding",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tierId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TierId",
+            "rid": "ri.LanguageRegistry.tierId",
             "status": {
               "type": "active"
             },
@@ -1500,7 +1837,7 @@
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1509,12 +1846,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "wasmArtifact",
+          "apiName": "publicationRecords",
           "cardinality": "ONE",
-          "displayName": "wasmArtifact",
+          "displayName": "publicationRecords",
           "foreignKeyPropertyApiName": "artifactId",
-          "linkTypeRid": "ri.WasmTranslationArtifact.wasm-artifact-has-publication.PublicationRecord",
+          "linkTypeRid": "ri.WasmTranslationArtifact.artifact-has-publication.PublicationRecord",
           "objectTypeApiName": "WasmTranslationArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governedPublications",
+          "cardinality": "ONE",
+          "displayName": "governedPublications",
+          "foreignKeyPropertyApiName": "manifestId",
+          "linkTypeRid": "ri.KotodamaManifest.manifest-governs-publication.PublicationRecord",
+          "objectTypeApiName": "KotodamaManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1522,7 +1868,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A record tracking the publication lifecycle of a WASM translation artifact.",
+        "description": "Records the publication lifecycle of a WASM translation artifact including provenance and rollback state.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1538,6 +1884,18 @@
             },
             "displayName": "ArtifactId",
             "rid": "ri.PublicationRecord.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1592,12 +1950,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRollbackEligible": {
+          "isRolledBack": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRollbackEligible",
-            "rid": "ri.PublicationRecord.isRollbackEligible",
+            "displayName": "IsRolledBack",
+            "rid": "ri.PublicationRecord.isRolledBack",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestId",
+            "rid": "ri.PublicationRecord.manifestId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provenanceChain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProvenanceChain",
+            "rid": "ri.PublicationRecord.provenanceChain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.PublicationRecord.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -1616,12 +2022,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationStatus": {
+          "publicationVersion": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "PublicationStatus",
-            "rid": "ri.PublicationRecord.publicationStatus",
+            "displayName": "PublicationVersion",
+            "rid": "ri.PublicationRecord.publicationVersion",
             "status": {
               "type": "active"
             },
@@ -1640,12 +2046,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReviewerCount",
-            "rid": "ri.PublicationRecord.reviewerCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rolledBackAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RolledBackAt",
+            "rid": "ri.PublicationRecord.rolledBackAt",
             "status": {
               "type": "active"
             },
@@ -1686,7 +2104,7 @@
     "TranslationTestSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1695,11 +2113,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "tier",
-          "cardinality": "ONE",
-          "displayName": "tier",
-          "foreignKeyPropertyApiName": "tierId",
-          "linkTypeRid": "ri.I18nTier.tier-has-test-suite.TranslationTestSuite",
+          "apiName": "testedTier",
+          "cardinality": "MANY",
+          "displayName": "testedTier",
+          "linkTypeRid": "ri.TranslationTestSuite.suite-tests-tier.I18nTier",
           "objectTypeApiName": "I18nTier",
           "status": "ACTIVE"
         }
@@ -1708,7 +2125,7 @@
         "aliases": [],
         "apiName": "TranslationTestSuite",
         "datasources": [],
-        "description": "An end-to-end test suite validating i18n tier parity and translation correctness.",
+        "description": "Represents a test suite for validating translation parity and correctness across language tiers.",
         "displayName": "Translation Test Suite",
         "icon": {
           "color": "#2D72D2",
@@ -1724,6 +2141,18 @@
             },
             "displayName": "AllPassed",
             "rid": "ri.TranslationTestSuite.allPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TranslationTestSuite.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1778,12 +2207,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunTimestamp": {
+          "lastRunAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRunTimestamp",
-            "rid": "ri.TranslationTestSuite.lastRunTimestamp",
+            "displayName": "LastRunAt",
+            "rid": "ri.TranslationTestSuite.lastRunAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TranslationTestSuite.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PassRate",
+            "rid": "ri.TranslationTestSuite.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TranslationTestSuite.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runnerType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunnerType",
+            "rid": "ri.TranslationTestSuite.runnerType",
             "status": {
               "type": "active"
             },
@@ -1826,18 +2303,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tierId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TierId",
-            "rid": "ri.TranslationTestSuite.tierId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1872,7 +2337,7 @@
     "WasmTranslationArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1881,28 +2346,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "tier",
+          "apiName": "tierArtifacts",
           "cardinality": "ONE",
-          "displayName": "tier",
+          "displayName": "tierArtifacts",
           "foreignKeyPropertyApiName": "tierId",
-          "linkTypeRid": "ri.I18nTier.tier-has-wasm-artifact.WasmTranslationArtifact",
+          "linkTypeRid": "ri.I18nTier.tier-has-artifact.WasmTranslationArtifact",
           "objectTypeApiName": "I18nTier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publications",
+          "apiName": "sourceArtifact",
           "cardinality": "MANY",
-          "displayName": "publications",
-          "linkTypeRid": "ri.WasmTranslationArtifact.wasm-artifact-has-publication.PublicationRecord",
+          "displayName": "sourceArtifact",
+          "linkTypeRid": "ri.WasmTranslationArtifact.artifact-has-publication.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "manifests",
-          "cardinality": "MANY",
-          "displayName": "manifests",
-          "linkTypeRid": "ri.WasmTranslationArtifact.wasm-artifact-has-manifest.KotodamaManifest",
-          "objectTypeApiName": "KotodamaManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1910,7 +2367,7 @@
         "aliases": [],
         "apiName": "WasmTranslationArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly module containing i18n tier logic and translation data.",
+        "description": "Represents a compiled WebAssembly translation module with provenance tracking and publication state.",
         "displayName": "WASM Translation Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1944,12 +2401,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildTimestamp": {
+          "artifactSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.WasmTranslationArtifact.artifactSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "buildStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BuildStatus",
+            "rid": "ri.WasmTranslationArtifact.buildStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmTranslationArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compiledAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.WasmTranslationArtifact.buildTimestamp",
+            "displayName": "CompiledAt",
+            "rid": "ri.WasmTranslationArtifact.compiledAt",
             "status": {
               "type": "active"
             },
@@ -2016,12 +2509,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceHash",
-            "rid": "ri.WasmTranslationArtifact.provenanceHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmTranslationArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmTranslationArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceDigest",
+            "rid": "ri.WasmTranslationArtifact.sourceDigest",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2587,176 @@
         "titleProperty": "artifactId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "i18nTierWasmTranslationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "i18nTierWasmTranslationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.i18n-tier-wasm-translation-to-repository-anchor.I18nTier",
+          "objectTypeApiName": "I18nTier",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "i18nTierWasmTranslationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "i18nTierWasmTranslationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.i18n-tier-wasm-translation-to-canonical-parent.I18nTier",
+          "objectTypeApiName": "I18nTier",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppI18n",
-    "description": "Ontology for managing internationalization tiers, language registries, and WASM translation artifacts within the AIUEOS ecosystem.",
-    "displayName": "AIUEOS I18n Tier Ontology",
+    "description": "Governed ontology for AIUEOS i18n tier management, WASM translation artifact lifecycle, language registry verification, and Kotodama manifest publication within the network-awai/app-i18n pipeline.",
+    "displayName": "I18n Tier WASM Translation Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-i18n-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

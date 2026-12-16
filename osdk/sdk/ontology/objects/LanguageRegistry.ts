@@ -17,6 +17,8 @@ import type {
 
 export namespace LanguageRegistry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
@@ -24,17 +26,32 @@ export namespace LanguageRegistry {
     | 'isVerified'
     | 'languageCode'
     | 'languageName'
+    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
     | 'registryId'
+    | 'repositoryAnchorId'
+    | 'tierBinding'
     | 'tierId'
-    | 'translationCoverage'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tier: $SingleLinkAccessor<I18nTier>;
+    readonly boundLanguages: $SingleLinkAccessor<I18nTier>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +97,39 @@ export namespace LanguageRegistry {
     /**
      *   property status: active
      *
+     *   display name: 'LastVerifiedAt'
+     */
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegistryId'
      */
     readonly registryId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TierId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tierId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TranslationCoverage'
+     *   display name: 'TierBinding'
      */
-    readonly translationCoverage: $PropType['double'] | undefined;
+    readonly tierBinding: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TierId'
+     */
+    readonly tierId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +172,7 @@ export interface LanguageRegistry extends $ObjectTypeDefinition {
     strictProps: LanguageRegistry.StrictProps;
     requiredProps: 'registryId';
     apiName: 'LanguageRegistry';
-    description: 'A registry entry mapping supported languages to their tier assignments and translation status.';
+    description: 'Tracks registered languages and their translation coverage status within the i18n system.';
     displayName: 'Language Registry';
     icon: {
       type: 'blueprint';
@@ -146,18 +181,30 @@ export interface LanguageRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tier: $ObjectMetadata.Link<I18nTier, false>;
+      boundLanguages: $ObjectMetadata.Link<I18nTier, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'registryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +250,39 @@ export interface LanguageRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastVerifiedAt'
+       */
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegistryId'
        */
       registryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TierId'
+       *   display name: 'RepositoryAnchorId'
        */
-      tierId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TranslationCoverage'
+       *   display name: 'TierBinding'
        */
-      translationCoverage: $PropertyDef<'double', 'nullable', 'single'>;
+      tierBinding: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TierId'
+       */
+      tierId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

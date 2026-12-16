@@ -18,20 +18,24 @@ import type {
 export namespace TranslationTestSuite {
   export type PropertyKeys =
     | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunTimestamp'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'passRate'
+    | 'repositoryAnchorId'
+    | 'runnerType'
     | 'suiteId'
     | 'suiteName'
     | 'testCount'
-    | 'tierId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tier: $SingleLinkAccessor<I18nTier>;
+    readonly testedTier: I18nTier.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +45,12 @@ export namespace TranslationTestSuite {
      *   display name: 'AllPassed'
      */
     readonly allPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +78,33 @@ export namespace TranslationTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunTimestamp'
+     *   display name: 'LastRunAt'
      */
-    readonly lastRunTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PassRate'
+     */
+    readonly passRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunnerType'
+     */
+    readonly runnerType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,12 +123,6 @@ export namespace TranslationTestSuite {
      *   display name: 'TestCount'
      */
     readonly testCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TierId'
-     */
-    readonly tierId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface TranslationTestSuite extends $ObjectTypeDefinition {
     strictProps: TranslationTestSuite.StrictProps;
     requiredProps: 'suiteId';
     apiName: 'TranslationTestSuite';
-    description: 'An end-to-end test suite validating i18n tier parity and translation correctness.';
+    description: 'Represents a test suite for validating translation parity and correctness across language tiers.';
     displayName: 'Translation Test Suite';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface TranslationTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tier: $ObjectMetadata.Link<I18nTier, false>;
+      testedTier: $ObjectMetadata.Link<I18nTier, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'suiteId';
@@ -164,6 +192,12 @@ export interface TranslationTestSuite extends $ObjectTypeDefinition {
        *   display name: 'AllPassed'
        */
       allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +225,33 @@ export interface TranslationTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunTimestamp'
+       *   display name: 'LastRunAt'
        */
-      lastRunTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PassRate'
+       */
+      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunnerType'
+       */
+      runnerType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,12 +270,6 @@ export interface TranslationTestSuite extends $ObjectTypeDefinition {
        *   display name: 'TestCount'
        */
       testCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TierId'
-       */
-      tierId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

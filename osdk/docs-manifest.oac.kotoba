@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-i18n
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.i18ntierwasmtranslation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-i18n")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 11616)
+    (:md/sha256 "9280a2ff290a3066dcf4f5ae93e037c0d4bc4000aa40c4e921736fa913616b3a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/i18n-tier-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 3303)
+    (:md/sha256 "44c73fa26cb70d151c9b7f9b4491c6d8636893af3ffc0dd93452a3d7d6170f81"))
+
+)

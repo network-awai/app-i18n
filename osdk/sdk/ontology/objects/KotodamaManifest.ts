@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasmTranslationArtifact } from './WasmTranslationArtifact.js';
+import type { PublicationRecord } from './PublicationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,32 @@ import type {
 
 export namespace KotodamaManifest {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'conceptCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
+    | 'governanceLevel'
     | 'governanceStatus'
     | 'isValid'
+    | 'manifestDigest'
     | 'manifestId'
-    | 'manifestPath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'schemaVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly wasmArtifact: $SingleLinkAccessor<WasmTranslationArtifact>;
+    readonly governingManifest: PublicationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConceptCount'
-     */
-    readonly conceptCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +64,12 @@ export namespace KotodamaManifest {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceLevel'
+     */
+    readonly governanceLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -80,15 +82,27 @@ export namespace KotodamaManifest {
     /**
      *   property status: active
      *
+     *   display name: 'ManifestDigest'
+     */
+    readonly manifestDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ManifestId'
      */
     readonly manifestId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ManifestPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
     strictProps: KotodamaManifest.StrictProps;
     requiredProps: 'manifestId';
     apiName: 'KotodamaManifest';
-    description: 'A JSON-LD manifest describing the Kotoba S-form ontology bindings for a translation module.';
+    description: 'Kotoba S-form manifest governing the semantic contract and invariants for i18n artifact publication.';
     displayName: 'Kotodama Manifest';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      wasmArtifact: $ObjectMetadata.Link<WasmTranslationArtifact, false>;
+      governingManifest: $ObjectMetadata.Link<PublicationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'manifestId';
@@ -161,15 +175,9 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConceptCount'
-       */
-      conceptCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +199,12 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceLevel'
+       */
+      governanceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +217,27 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ManifestDigest'
+       */
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ManifestId'
        */
       manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestPath'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

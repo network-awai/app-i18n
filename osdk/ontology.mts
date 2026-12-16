@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,97 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-i18n under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objI18nTier = defineObject({
   apiName: "I18nTier",
-  displayName: "Internationalization Tier",
-  pluralDisplayName: "Internationalization Tiers",
-  description: "A tier definition within the AIUEOS i18n system that governs language support levels and translation coverage.",
+  displayName: "I18n Tier",
+  pluralDisplayName: "I18n Tiers",
+  description: "Represents a single AIUEOS i18n tier definition with admission state, validation digest, and execution mode governance.",
   primaryKeyPropertyApiName: "tierId",
   titlePropertyApiName: "tierId",
   implementsInterfaces: interfaceMapping,
   properties: {
     tierId: str(),
     tierName: str(),
-    coverageLevel: int(),
+    promotedAt: ts(),
     isActive: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLanguageRegistry = defineObject({
-  apiName: "LanguageRegistry",
-  displayName: "Language Registry",
-  pluralDisplayName: "Language Registrys",
-  description: "A registry entry mapping supported languages to their tier assignments and translation status.",
-  primaryKeyPropertyApiName: "registryId",
-  titlePropertyApiName: "registryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    registryId: str(),
-    languageCode: str(),
-    languageName: str(),
-    translationCoverage: dbl(),
-    isVerified: bool(),
-    tierId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    suiteId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,45 +154,55 @@ export const objWasmTranslationArtifact = defineObject({
   apiName: "WasmTranslationArtifact",
   displayName: "WASM Translation Artifact",
   pluralDisplayName: "WASM Translation Artifacts",
-  description: "A compiled WebAssembly module containing i18n tier logic and translation data.",
+  description: "Represents a compiled WebAssembly translation module with provenance tracking and publication state.",
   primaryKeyPropertyApiName: "artifactId",
   titlePropertyApiName: "artifactId",
   implementsInterfaces: interfaceMapping,
   properties: {
     artifactId: str(),
     artifactPath: str(),
-    buildTimestamp: ts(),
+    sourceDigest: str(),
+    compiledAt: ts(),
+    buildStatus: str(),
+    artifactSizeBytes: int(),
     isPublished: bool(),
-    provenanceHash: str(),
     tierId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTranslationTestSuite = defineObject({
-  apiName: "TranslationTestSuite",
-  displayName: "Translation Test Suite",
-  pluralDisplayName: "Translation Test Suites",
-  description: "An end-to-end test suite validating i18n tier parity and translation correctness.",
-  primaryKeyPropertyApiName: "suiteId",
-  titlePropertyApiName: "suiteId",
+export const objLanguageRegistry = defineObject({
+  apiName: "LanguageRegistry",
+  displayName: "Language Registry",
+  pluralDisplayName: "Language Registrys",
+  description: "Tracks registered languages and their translation coverage status within the i18n system.",
+  primaryKeyPropertyApiName: "registryId",
+  titlePropertyApiName: "registryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    suiteId: str(),
-    suiteName: str(),
-    testCount: int(),
-    lastRunTimestamp: ts(),
-    allPassed: bool(),
+    registryId: str(),
+    languageCode: str(),
+    languageName: str(),
+    coverageRatio: dbl(),
+    lastVerifiedAt: ts(),
+    isVerified: bool(),
+    tierBinding: str(),
     tierId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,21 +212,55 @@ export const objPublicationRecord = defineObject({
   apiName: "PublicationRecord",
   displayName: "Publication Record",
   pluralDisplayName: "Publication Records",
-  description: "A record tracking the publication lifecycle of a WASM translation artifact.",
+  description: "Records the publication lifecycle of a WASM translation artifact including provenance and rollback state.",
   primaryKeyPropertyApiName: "publicationId",
   titlePropertyApiName: "publicationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     publicationId: str(),
-    publicationStatus: str(),
+    publicationDigest: str(),
     publishedAt: ts(),
-    reviewerCount: int(),
-    isRollbackEligible: bool(),
+    rolledBackAt: ts(),
+    isRolledBack: bool(),
+    provenanceChain: str(),
+    publicationVersion: int(),
     artifactId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    manifestId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTranslationTestSuite = defineObject({
+  apiName: "TranslationTestSuite",
+  displayName: "Translation Test Suite",
+  pluralDisplayName: "Translation Test Suites",
+  description: "Represents a test suite for validating translation parity and correctness across language tiers.",
+  primaryKeyPropertyApiName: "suiteId",
+  titlePropertyApiName: "suiteId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    suiteId: str(),
+    suiteName: str(),
+    testCount: int(),
+    passRate: dbl(),
+    lastRunAt: ts(),
+    allPassed: bool(),
+    runnerType: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,98 +270,109 @@ export const objKotodamaManifest = defineObject({
   apiName: "KotodamaManifest",
   displayName: "Kotodama Manifest",
   pluralDisplayName: "Kotodama Manifests",
-  description: "A JSON-LD manifest describing the Kotoba S-form ontology bindings for a translation module.",
+  description: "Kotoba S-form manifest governing the semantic contract and invariants for i18n artifact publication.",
   primaryKeyPropertyApiName: "manifestId",
   titlePropertyApiName: "manifestId",
   implementsInterfaces: interfaceMapping,
   properties: {
     manifestId: str(),
-    manifestPath: str(),
+    manifestDigest: str(),
     schemaVersion: str(),
-    conceptCount: int(),
     isValid: bool(),
-    artifactId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    governanceLevel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTierHasLanguageRegistry = defineLink({
-  apiName: "tierHasLanguageRegistry",
+export const linkTierHasArtifact = defineLink({
+  apiName: "tierHasArtifact",
   one: {
     object: objI18nTier,
     metadata: {
-      apiName: "languageRegistries",
-      displayName: "languageRegistries",
-      pluralDisplayName: "languageRegistries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objLanguageRegistry,
-    metadata: {
-      apiName: "tier",
-      displayName: "tier",
-      pluralDisplayName: "tier",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "tierId",
-});
-
-export const linkTierHasWasmArtifact = defineLink({
-  apiName: "tierHasWasmArtifact",
-  one: {
-    object: objI18nTier,
-    metadata: {
-      apiName: "wasmArtifacts",
-      displayName: "wasmArtifacts",
-      pluralDisplayName: "wasmArtifacts",
+      apiName: "tierDefinition",
+      displayName: "tierDefinition",
+      pluralDisplayName: "tierDefinition",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWasmTranslationArtifact,
     metadata: {
-      apiName: "tier",
-      displayName: "tier",
-      pluralDisplayName: "tier",
+      apiName: "tierArtifacts",
+      displayName: "tierArtifacts",
+      pluralDisplayName: "tierArtifacts",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "tierId",
 });
 
-export const linkWasmArtifactHasPublication = defineLink({
-  apiName: "wasmArtifactHasPublication",
+export const linkArtifactHasPublication = defineLink({
+  apiName: "artifactHasPublication",
   one: {
     object: objWasmTranslationArtifact,
     metadata: {
-      apiName: "publications",
-      displayName: "publications",
-      pluralDisplayName: "publications",
+      apiName: "sourceArtifact",
+      displayName: "sourceArtifact",
+      pluralDisplayName: "sourceArtifact",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPublicationRecord,
     metadata: {
-      apiName: "wasmArtifact",
-      displayName: "wasmArtifact",
-      pluralDisplayName: "wasmArtifact",
+      apiName: "publicationRecords",
+      displayName: "publicationRecords",
+      pluralDisplayName: "publicationRecords",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "artifactId",
 });
 
-export const linkTierHasTestSuite = defineLink({
-  apiName: "tierHasTestSuite",
+export const linkTierBindsLanguage = defineLink({
+  apiName: "tierBindsLanguage",
   one: {
+    object: objI18nTier,
+    metadata: {
+      apiName: "tierBinding",
+      displayName: "tierBinding",
+      pluralDisplayName: "tierBinding",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLanguageRegistry,
+    metadata: {
+      apiName: "boundLanguages",
+      displayName: "boundLanguages",
+      pluralDisplayName: "boundLanguages",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "tierId",
+});
+
+export const linkSuiteTestsTier = defineLink({
+  apiName: "suiteTestsTier",
+  one: {
+    object: objTranslationTestSuite,
+    metadata: {
+      apiName: "testedTier",
+      displayName: "testedTier",
+      pluralDisplayName: "testedTier",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objI18nTier,
     metadata: {
       apiName: "testSuites",
@@ -303,51 +381,88 @@ export const linkTierHasTestSuite = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objTranslationTestSuite,
-    metadata: {
-      apiName: "tier",
-      displayName: "tier",
-      pluralDisplayName: "tier",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "tierId",
+  manyForeignKeyProperty: "suiteId",
 });
 
-export const linkWasmArtifactHasManifest = defineLink({
-  apiName: "wasmArtifactHasManifest",
+export const linkManifestGovernsPublication = defineLink({
+  apiName: "manifestGovernsPublication",
   one: {
-    object: objWasmTranslationArtifact,
+    object: objKotodamaManifest,
     metadata: {
-      apiName: "manifests",
-      displayName: "manifests",
-      pluralDisplayName: "manifests",
+      apiName: "governingManifest",
+      displayName: "governingManifest",
+      pluralDisplayName: "governingManifest",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotodamaManifest,
+    object: objPublicationRecord,
     metadata: {
-      apiName: "wasmArtifact",
-      displayName: "wasmArtifact",
-      pluralDisplayName: "wasmArtifact",
+      apiName: "governedPublications",
+      displayName: "governedPublications",
+      pluralDisplayName: "governedPublications",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "artifactId",
+  manyForeignKeyProperty: "manifestId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "i18nTierWasmTranslationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "i18nTierWasmTranslationGovernedRecords",
+      displayName: "i18nTierWasmTranslationGovernedRecords",
+      pluralDisplayName: "i18nTierWasmTranslationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objI18nTier,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "i18nTierWasmTranslationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "i18nTierWasmTranslationDomainItems",
+      displayName: "i18nTierWasmTranslationDomainItems",
+      pluralDisplayName: "i18nTierWasmTranslationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objI18nTier,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionPromoteI18nTier = defineCreateObjectAction({
   objectType: objI18nTier,
   apiName: "promote-i18n-tier",
   displayName: "Promote I18n Tier",
-  description: "Promotes an i18n tier to active status, enabling it for language resolution in the application.",
+  description: "Promotes an I18n tier from draft to active status, updating the promotedAt timestamp and setting isActive to true. Requires validation digest match.",
   status: "active",
   parameterConfiguration: {
     tierId: reqStr(),
     tierName: reqStr(),
-    coverageLevel: reqInt(),
+    promotedAt: reqTs(),
     isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -361,51 +476,13 @@ export const actionPublishWasmArtifact = defineCreateObjectAction({
   objectType: objWasmTranslationArtifact,
   apiName: "publish-wasm-artifact",
   displayName: "Publish WASM Artifact",
-  description: "Marks a compiled WASM translation artifact as published and triggers downstream distribution.",
+  description: "Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.",
   status: "active",
   parameterConfiguration: {
     artifactId: reqStr(),
     artifactPath: reqStr(),
-    buildTimestamp: reqTs(),
-    isPublished: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyLanguageRegistry = defineCreateObjectAction({
-  objectType: objLanguageRegistry,
-  apiName: "verify-language-registry",
-  displayName: "Verify Language Registry",
-  description: "Flags a language registry entry as human-verified after manual review of translations.",
-  status: "active",
-  parameterConfiguration: {
-    registryId: reqStr(),
-    languageCode: reqStr(),
-    languageName: reqStr(),
-    translationCoverage: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunTranslationTests = defineCreateObjectAction({
-  objectType: objTranslationTestSuite,
-  apiName: "run-translation-tests",
-  displayName: "Run Translation Tests",
-  description: "Triggers execution of the end-to-end translation parity test suite for a given tier.",
-  status: "active",
-  parameterConfiguration: {
-    suiteId: reqStr(),
-    suiteName: reqStr(),
-    testCount: reqInt(),
-    lastRunTimestamp: reqTs(),
+    sourceDigest: reqStr(),
+    compiledAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +495,51 @@ export const actionRollbackPublication = defineCreateObjectAction({
   objectType: objPublicationRecord,
   apiName: "rollback-publication",
   displayName: "Rollback Publication",
-  description: "Initiates a rollback of a previously published WASM artifact to a prior version.",
+  description: "Rolls back an active publication record, setting isRolledBack to true and recording the rolledBackAt timestamp.",
   status: "active",
   parameterConfiguration: {
     publicationId: reqStr(),
-    publicationStatus: reqStr(),
+    publicationDigest: reqStr(),
     publishedAt: reqTs(),
-    reviewerCount: reqInt(),
+    rolledBackAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunTranslationTests = defineCreateObjectAction({
+  objectType: objTranslationTestSuite,
+  apiName: "run-translation-tests",
+  displayName: "Run Translation Tests",
+  description: "Executes the translation test suite, updating passRate, allPassed, and lastRunAt fields based on test results.",
+  status: "active",
+  parameterConfiguration: {
+    suiteId: reqStr(),
+    suiteName: reqStr(),
+    testCount: reqInt(),
+    passRate: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyLanguageRegistry = defineCreateObjectAction({
+  objectType: objLanguageRegistry,
+  apiName: "verify-language-registry",
+  displayName: "Verify Language Registry",
+  description: "Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.",
+  status: "active",
+  parameterConfiguration: {
+    registryId: reqStr(),
+    languageCode: reqStr(),
+    languageName: reqStr(),
+    coverageRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

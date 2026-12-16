@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyLanguageRegistry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,10 +65,34 @@ export namespace verifyLanguageRegistry {
       nullable: false;
       type: 'string';
     };
+    lastVerifiedAt: {
+      displayName: 'LastVerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registryId: {
       displayName: 'RegistryId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tierBinding: {
+      displayName: 'TierBinding';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     tierId: {
@@ -64,12 +100,6 @@ export namespace verifyLanguageRegistry {
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    translationCoverage: {
-      displayName: 'TranslationCoverage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +116,13 @@ export namespace verifyLanguageRegistry {
   };
 
   /**
-   * Flags a language registry entry as human-verified after manual review of translations.
+   * Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +137,17 @@ export namespace verifyLanguageRegistry {
 
     readonly languageName: ActionParam.PrimitiveType<'string'>;
 
+    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registryId: ActionParam.PrimitiveType<'string'>;
 
-    readonly tierId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly translationCoverage: ActionParam.PrimitiveType<'double'>;
+    readonly tierBinding?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tierId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace verifyLanguageRegistry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flags a language registry entry as human-verified after manual review of translations.
+     * Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyLanguageRegistry.Params,
@@ -132,12 +172,14 @@ export namespace verifyLanguageRegistry {
 }
 
 /**
- * Flags a language registry entry as human-verified after manual review of translations.
+ * Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} coverageRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
@@ -145,16 +187,19 @@ export namespace verifyLanguageRegistry {
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
  * @param {ActionParam.PrimitiveType<"string">} languageCode
  * @param {ActionParam.PrimitiveType<"string">} languageName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} registryId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [tierBinding]
  * @param {ActionParam.PrimitiveType<"string">} [tierId]
- * @param {ActionParam.PrimitiveType<"double">} translationCoverage
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyLanguageRegistry extends ActionDefinition<verifyLanguageRegistry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyLanguageRegistry';
-    description: 'Flags a language registry entry as human-verified after manual review of translations.';
+    description: 'Runs registry verification for a language entry, updating isVerified and lastVerifiedAt based on coverage and parity checks.';
     displayName: 'Verify Language Registry';
     modifiedEntities: {
       LanguageRegistry: {

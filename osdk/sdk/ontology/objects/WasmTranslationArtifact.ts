@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { I18nTier } from './I18nTier.js';
 import type { PublicationRecord } from './PublicationRecord.js';
-import type { KotodamaManifest } from './KotodamaManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,21 +20,25 @@ export namespace WasmTranslationArtifact {
   export type PropertyKeys =
     | 'artifactId'
     | 'artifactPath'
-    | 'buildTimestamp'
+    | 'artifactSizeBytes'
+    | 'buildStatus'
+    | 'canonicalTargetId'
+    | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'provenanceHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceDigest'
     | 'tierId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifests: KotodamaManifest.ObjectSet;
-    readonly publications: PublicationRecord.ObjectSet;
-    readonly tier: $SingleLinkAccessor<I18nTier>;
+    readonly sourceArtifact: PublicationRecord.ObjectSet;
+    readonly tierArtifacts: $SingleLinkAccessor<I18nTier>;
   }
 
   export interface Props {
@@ -54,9 +57,27 @@ export namespace WasmTranslationArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'ArtifactSizeBytes'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuildStatus'
+     */
+    readonly buildStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompiledAt'
+     */
+    readonly compiledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +111,21 @@ export namespace WasmTranslationArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provenanceHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceDigest'
+     */
+    readonly sourceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +174,7 @@ export interface WasmTranslationArtifact extends $ObjectTypeDefinition {
     strictProps: WasmTranslationArtifact.StrictProps;
     requiredProps: 'artifactId';
     apiName: 'WasmTranslationArtifact';
-    description: 'A compiled WebAssembly module containing i18n tier logic and translation data.';
+    description: 'Represents a compiled WebAssembly translation module with provenance tracking and publication state.';
     displayName: 'WASM Translation Artifact';
     icon: {
       type: 'blueprint';
@@ -150,15 +183,14 @@ export interface WasmTranslationArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifests: $ObjectMetadata.Link<KotodamaManifest, true>;
-      publications: $ObjectMetadata.Link<PublicationRecord, true>;
-      tier: $ObjectMetadata.Link<I18nTier, false>;
+      sourceArtifact: $ObjectMetadata.Link<PublicationRecord, true>;
+      tierArtifacts: $ObjectMetadata.Link<I18nTier, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'artifactId';
@@ -179,9 +211,27 @@ export interface WasmTranslationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'ArtifactSizeBytes'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuildStatus'
+       */
+      buildStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompiledAt'
+       */
+      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +265,21 @@ export interface WasmTranslationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceHash'
+       *   display name: 'OntologyVerificationState'
        */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceDigest'
+       */
+      sourceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

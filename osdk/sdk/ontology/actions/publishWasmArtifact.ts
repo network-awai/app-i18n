@@ -23,8 +23,26 @@ export namespace publishWasmArtifact {
       nullable: false;
       type: 'string';
     };
-    buildTimestamp: {
-      displayName: 'BuildTimestamp';
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    buildStatus: {
+      displayName: 'BuildStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compiledAt: {
+      displayName: 'CompiledAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -56,13 +74,25 @@ export namespace publishWasmArtifact {
     isPublished: {
       displayName: 'IsPublished';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    provenanceHash: {
-      displayName: 'ProvenanceHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceDigest: {
+      displayName: 'SourceDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     tierId: {
@@ -86,14 +116,20 @@ export namespace publishWasmArtifact {
   };
 
   /**
-   * Marks a compiled WASM translation artifact as published and triggers downstream distribution.
+   * Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.
    */
   export interface Params {
     readonly artifactId: ActionParam.PrimitiveType<'string'>;
 
     readonly artifactPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly buildStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +139,13 @@ export namespace publishWasmArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly provenanceHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly tierId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -117,7 +157,7 @@ export namespace publishWasmArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a compiled WASM translation artifact as published and triggers downstream distribution.
+     * Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishWasmArtifact.Params,
@@ -132,7 +172,7 @@ export namespace publishWasmArtifact {
 }
 
 /**
- * Marks a compiled WASM translation artifact as published and triggers downstream distribution.
+ * Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,13 +180,18 @@ export namespace publishWasmArtifact {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} artifactId
  * @param {ActionParam.PrimitiveType<"string">} artifactPath
- * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} [buildStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"string">} [provenanceHash]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceDigest
  * @param {ActionParam.PrimitiveType<"string">} [tierId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +199,7 @@ export namespace publishWasmArtifact {
 export interface publishWasmArtifact extends ActionDefinition<publishWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishWasmArtifact';
-    description: 'Marks a compiled WASM translation artifact as published and triggers downstream distribution.';
+    description: 'Publishes a compiled WASM translation artifact to the registry, creating an associated PublicationRecord and updating the isPublished flag.';
     displayName: 'Publish WASM Artifact';
     modifiedEntities: {
       WasmTranslationArtifact: {
